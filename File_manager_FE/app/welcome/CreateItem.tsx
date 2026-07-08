@@ -12,7 +12,7 @@ import CreateNewFolderIcon from "@mui/icons-material/CreateNewFolder";
 import NoteAddIcon from "@mui/icons-material/NoteAdd";
 
 type CreateItemButtonProps = {
-    type: "folder" | "file";
+  type: "folder" | "file";
   onCreated?: () => void | Promise<void>;
   currentFolderId: number | 0;
 };

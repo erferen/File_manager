@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import mockData from "../mock-data/file-system.json";
 import CreateItemButton from "./CreateItem";
+import DeleteButton from "./DeleteButton";
 
 const MOCKING_MODE = false;
 const FOLDERS_ENDPOINT = "/api/folders/";
@@ -139,7 +140,7 @@ function FileSearch({
 }
 
 export function Welcome() {
-  const [search, setSearch] = useState("");
+  const [search] = useState("");
   const [currentFolderId, setCurrentFolderId] = useState<number>(0);
   const [path, setPath] = useState<FolderItem[]>([]);
   const [folders, setFolders] = useState<FolderItem[]>([]);
@@ -294,7 +295,7 @@ export function Welcome() {
                     ? "Loading folders from the backend..."
                     : error
                       ? error
-                      : `Showing ${filteredItems.length} folders from the backend`}
+                      : `Showing ${filteredItems.length} items from the backend`}
               </p>
             </div>
           </div>
@@ -351,32 +352,7 @@ export function Welcome() {
                       </p>
                     </div>
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      if (!confirm(`Delete "${item.name}"?`)) return;
-
-                      const endpoint =
-                        item.kind === "folder"
-                          ? `/api/folders/${item.id}`
-                          : `/api/files/${item.id}`;
-
-                      const response = await fetch(endpoint, {
-                        method: "DELETE",
-                      });
-
-                      if (response.ok) {
-                        await loadFolderContents(currentFolderId);
-                      } else {
-                        alert("Failed to delete.");
-                      }
-                    }}
-                    className="rounded-xl p-3 text-red-500 transition hover:bg-red-100 hover:text-red-700"
-                    title="Delete"
-                  >
-                    🗑️
-                  </button>
+                  <DeleteButton item={item} currentFolderId={currentFolderId} loadFolderContents={loadFolderContents} />
                 </div>
               ))}
             </div>
