@@ -1,0 +1,16 @@
+{
+  "folders": [
+    { "id": 1, "name": "Documents", "parent_id": null },
+    { "id": 2, "name": "Projects", "parent_id": null },
+    { "id": 3, "name": "Invoices", "parent_id": 1 },
+    { "id": 4, "name": "Design", "parent_id": 2 }
+  ],
+  "files": [
+    { "id": 101, "name": "Quarterly Report.pdf", "folder_id": 1 },
+    { "id": 102, "name": "Roadmap.md", "folder_id": 2 },
+    { "id": 103, "name": "Invoice-2024-01.pdf", "folder_id": 3 },
+    { "id": 104, "name": "Logo Concepts.fig", "folder_id": 4 },
+    { "id": 105, "name": "Budget.xlsx", "folder_id": 1 },
+    { "id": 106, "name": "Release Notes.txt", "folder_id": 2 }
+  ]
+}
