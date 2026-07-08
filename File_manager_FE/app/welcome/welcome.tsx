@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import mockData from "../mock-data/file-system.json";
-import CreateFolderButton from "./CreateFolder";
-import CreateFileButton from "./CreateFile";
+import CreateItemButton from "./CreateItem";
 
 const MOCKING_MODE = false;
 const FOLDERS_ENDPOINT = "/api/folders/";
@@ -388,8 +387,8 @@ export function Welcome() {
           )}
         </section>
         <div className="flex gap-4">
-          <CreateFolderButton onCreated={() => loadFolderContents(currentFolderId)} currentFolderId={currentFolderId} />
-          <CreateFileButton onCreated={() => loadFolderContents(currentFolderId)} currentFolderId={currentFolderId} />
+          <CreateItemButton type="folder" onCreated={() => loadFolderContents(currentFolderId)} currentFolderId={currentFolderId} />
+          <CreateItemButton type="file" onCreated={() => loadFolderContents(currentFolderId)} currentFolderId={currentFolderId} />
         </div>
       </div>
     </main>

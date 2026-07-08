@@ -1,4 +1,4 @@
-# File_manager
+# How to run
 cd File_manager_FE <br />
 npm i <br />
 npm run dev <br />
